@@ -1,0 +1,98 @@
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at center, #2e1a4e 0%, #1a0b2e 100%);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    overflow: hidden;
+    position: relative;
+}
+
+.garden {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 80px; /* Aquí controlas qué tan separadas están las flores */
+    width: 100%;
+    padding-bottom: 20px;
+}
+
+.flower-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.flower-container.grow { opacity: 1; }
+
+.flower {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+}
+
+.stem {
+    width: 10px;
+    height: 0; /* Empieza en 0 */
+    background: linear-gradient(to top, #1a4d1a, #2d9e2d);
+    border-radius: 5px;
+    transition: height 2s ease-out;
+}
+
+/* Altura de los tallos */
+.flower-container.grow .stem { height: 350px; } 
+
+.petals {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 1s ease-out 2s; /* Abre después del tallo */
+}
+
+.flower-container.bloom .petals {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.petal {
+    position: absolute;
+    width: 60px;
+    height: 80px;
+    background: #ff9d00;
+    border-radius: 50% 50% 20% 20%;
+    transform-origin: bottom center;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.2);
+}
+
+/* Posiciones de los pétalos para que parezca una rosa */
+.petal:nth-child(1) { transform: rotate(0deg); }
+.petal:nth-child(2) { transform: rotate(45deg); }
+.petal:nth-child(3) { transform: rotate(90deg); }
+.petal:nth-child(4) { transform: rotate(135deg); }
+.petal:nth-child(5) { transform: rotate(180deg); }
+.petal:nth-child(6) { transform: rotate(225deg); }
+.petal:nth-child(7) { transform: rotate(270deg); }
+.petal:nth-child(8) { transform: rotate(315deg); }
+.petal:nth-child(9) { transform: scale(0.7) rotate(20deg); background: #ffcc00; }
+.petal:nth-child(10) { transform: scale(0.7) rotate(160deg); background: #ffcc00; }
+
+.big-message {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 6rem;
+    font-family: sans-serif;
+    font-weight: bold;
+    text-shadow: 0 0 30px #ffcc00, 0 0 10px white;
+    opacity: 0;
+    transition: opacity 2s;
+}
+
+.big-message.show { opacity: 1; }
